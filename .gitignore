@@ -1,0 +1,37 @@
+cat > .gitignore <<'EOF'
+# Build directories
+build/
+build-*/
+cmake-build-*/
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+Makefile
+
+# Compiled files
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+
+# IDEs and editors
+.idea/
+.vscode/
+
+# Temporary files
+*.log
+*.tmp
+*~
+
+# Python
+__pycache__/
+*.pyc
+
+# Generated dependencies
+external/build/
+EOF
