@@ -64,26 +64,6 @@ target_link_libraries(2d-transform-lab PRIVATE
 )
 
 # ============================================================
-# 4. Diagnóstico do contexto OpenGL
-# ============================================================
-
-target_link_libraries(opengl-context-check PRIVATE
-    SFML::Window
-    OpenGL::GL
-    glad
-)
-
-# ============================================================
-# 5. Demonstração de triângulo OpenGL
-# ============================================================
-
-target_link_libraries(triangle-demo PRIVATE
-    SFML::Window
-    OpenGL::GL
-    glad
-)
-
-# ============================================================
 # 6. Testes do núcleo matemático
 # ============================================================
 
