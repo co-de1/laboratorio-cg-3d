@@ -1,20 +1,21 @@
 # 2D Transform Lab
 
-Aplicacao academica em C++17 com SFML 3.0.2 para demonstrar transformacoes
-geometricas 2D implementadas manualmente com matrizes homogeneas.
+Aplicação acadêmica desenvolvida em C++17 para demonstrar transformações geométricas 2D utilizando matrizes homogêneas implementadas manualmente e renderização com Modern OpenGL.
 
-## Transformacoes
+O projeto utiliza SFML 3 para gerenciamento da janela e eventos, enquanto OpenGL 3.3 Core é responsável pela renderização gráfica.
 
-A convencao usada por todo o projeto e de vetor-coluna:
+## Transformações geométricas
+
+A convenção utilizada em todo o projeto é a de vetores-coluna:
 
 ```text
 P' = M * P
 
 P  = [x, y, 1]^T
-P' = [x', y', w]^T
+P' = [x', y', 1]^T
 ```
 
-### Translacao
+### Translação
 
 ```text
 T(tx, ty) = | 1  0  tx |
@@ -22,7 +23,7 @@ T(tx, ty) = | 1  0  tx |
             | 0  0   1 |
 ```
 
-### Rotacao anti-horaria
+### Rotação anti-horária
 
 ```text
 R(theta) = | cos(theta)  -sin(theta)  0 |
@@ -30,7 +31,7 @@ R(theta) = | cos(theta)  -sin(theta)  0 |
            |     0             0      1 |
 ```
 
-A interface recebe graus e converte para radianos antes de construir a matriz.
+A interface recebe ângulos em graus e os converte para radianos antes de construir a matriz.
 
 ### Escala
 
@@ -40,130 +41,218 @@ S(sx, sy) = | sx  0   0 |
             | 0   0   1 |
 ```
 
-### Reflexoes
+### Reflexões
+
+Reflexão no eixo X:
 
 ```text
-X = | 1  0  0 |
-    | 0 -1  0 |
-    | 0  0  1 |
-
-Y = |-1  0  0 |
-    | 0  1  0 |
-    | 0  0  1 |
+| 1  0  0 |
+| 0 -1  0 |
+| 0  0  1 |
 ```
 
-`ReflectionX` reflete no eixo X e `ReflectionY` reflete no eixo Y.
+Reflexão no eixo Y:
+
+```text
+|-1  0  0 |
+| 0  1  0 |
+| 0  0  1 |
+```
 
 ### Cisalhamento
 
 ```text
-H(shx, shy) = | 1  shx  0 |
-              | shy 1   0 |
-              | 0   0   1 |
+H(shx, shy) = | 1   shx  0 |
+              | shy  1   0 |
+              | 0    0   1 |
 ```
 
-Com `shy = 0`, o efeito e horizontal:
+As coordenadas transformadas são:
 
 ```text
 x' = x + shx*y
+y' = y + shy*x
 ```
 
-## Composicao
+## Composição de transformações
 
-A multiplicacao matriz-matriz usa vetores-coluna e a ordem:
+A multiplicação de matrizes utiliza vetores-coluna:
 
 ```text
 C = A * B
 C * P = A * (B * P)
 ```
 
-Portanto, em `T * R * P`, a rotacao `R` e aplicada primeiro e a translacao `T`
-por ultimo. A classe `TransformState` adiciona uma operacao por vez e sempre
-recalcula a matriz composta a partir da identidade:
+Portanto, em `T * R * P`, a rotação é aplicada primeiro e a translação por último.
+
+A classe `TransformState` adiciona operações ao histórico e recalcula a matriz composta a partir da identidade:
 
 ```text
 resultado = operacaoAtual * resultado
 ```
 
-Os vertices originais sao armazenados em `TransformState` e nunca sao
-substituidos pelos vertices transformados. Isso evita acumulacao de erros e
-transformacao repetida.
+Os vértices originais são preservados. Cada transformação é calculada a partir desses vértices, evitando o acúmulo de erros decorrente de transformações repetidas.
 
 ## Arquitetura
 
-- `Matrix3`: identidade, construcoes matriciais, multiplicacao manual e acesso
-  aos elementos.
-- `TransformState`: parametros, historico de operacoes, matriz resultante e
-  vertices originais/transformados.
-- `CoordinateSystem`: conversao entre coordenadas cartesianas e coordenadas de
-  tela, mantendo a inversao do eixo Y.
-- `main.cpp`: eventos, botoes, teclado e renderizacao SFML.
+### Camada matemática
 
-Nenhuma transformacao pronta de SFML, como `sf::Transform`, `setRotation` ou
-`setScale`, e usada para executar a matematica.
+- `Matrix3`: construção de matrizes de transformação, multiplicação matriz-matriz e matriz-vetor.
+- `TransformState`: gerenciamento dos parâmetros, histórico de operações, matriz resultante e vértices transformados.
+- `CoordinateSystem`: implementação original da conversão entre coordenadas cartesianas e coordenadas de tela.
 
-## Dependencias Linux
+### Camada gráfica
+
+- **SFML 3 Window:** criação e gerenciamento da janela, eventos de teclado e mouse.
+- **OpenGL 3.3 Core:** renderização da grade, eixos, triângulos, painel e interface.
+- **GLAD 2:** carregamento das funções modernas do OpenGL.
+- **Vertex Buffer Object (VBO):** armazenamento dos vértices enviados à GPU.
+- **Vertex Array Object (VAO):** configuração dos atributos dos vértices.
+- **Vertex Shader:** conversão das coordenadas de tela para coordenadas normalizadas (NDC).
+- **Fragment Shader:** definição das cores dos elementos renderizados.
+
+As transformações geométricas são calculadas pela implementação própria de matrizes em C++. O OpenGL é utilizado para desenhar os resultados, não para substituir a matemática do projeto.
+
+## Pipeline de renderização
+
+```text
+TransformState
+      |
+      v
+Vértices transformados
+      |
+      v
+VBO / VAO
+      |
+      v
+Vertex Shader
+      |
+      v
+Rasterização
+      |
+      v
+Fragment Shader
+      |
+      v
+Framebuffer
+```
+
+## Dependências
 
 O projeto requer:
 
-- CMake 3.22 ou superior
-- Compilador C++ com suporte a C++17
-- SFML 3.0.2 com o componente `Graphics`
+- CMake 3.22 ou superior.
+- Compilador C++ com suporte a C++17.
+- SFML 3 com o componente Window.
+- OpenGL 3.3 ou superior.
+- Python 3 e Jinja2 para geração do GLAD.
+- Conexão com a internet durante a primeira configuração, para obtenção do GLAD pelo CMake FetchContent.
 
-No Debian/Ubuntu, por exemplo:
+No Debian/Ubuntu, instale as dependências principais:
 
 ```bash
-sudo apt install cmake build-essential libsfml-dev
+sudo apt update
+sudo apt install build-essential cmake libsfml-dev libgl1-mesa-dev python3 python3-venv
 ```
 
-## Compilar e executar
+O GLAD é obtido automaticamente pelo CMake.
+
+Caso utilize um ambiente virtual Python, instale o Jinja2 nele:
 
 ```bash
-cd 2d-transform-lab
-cmake -S . -B build
-cmake --build build
-./build/2d-transform-lab
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install Jinja2
+```
+
+## Compilação
+
+Configure o projeto:
+
+```bash
+cmake -S . -B build-opengl
+```
+
+Compile:
+
+```bash
+cmake --build build-opengl -j
+```
+
+Execute a aplicação:
+
+```bash
+./build-opengl/2d-transform-lab
 ```
 
 ## Testes
 
-Os testes usam apenas a matematica e nao dependem de uma janela grafica:
+Os testes automatizados verificam a camada matemática sem precisar criar uma janela gráfica.
+
+Execute:
 
 ```bash
-ctest --test-dir build --output-on-failure
+ctest --test-dir build-opengl --output-on-failure
 ```
 
-Ou execute diretamente:
+Ou diretamente:
 
 ```bash
-./build/matrix3-tests
+./build-opengl/matrix3-tests
 ```
 
-Os casos cobrem identidade, translacao, rotacao, escala, reflexoes,
-cisalhamento, multiplicacao, composicao, ordem e reset.
+Os testes contemplam identidade, translação, rotação, escala, reflexões, cisalhamento, multiplicação, composição, ordem das operações e reinicialização.
 
 ## Controles
 
-- Use os botoes laterais para selecionar Translation, Rotation, Scale,
-  Reflect X, Reflect Y ou Shear.
-- Clique em `Aplicar transformacao` para adicionar a operacao atual ao historico.
-- Use `- X`, `+ X`, `- Y` e `+ Y` para ajustar parametros.
-- `Undo` remove a ultima operacao.
-- `Reset` restaura os parametros, o historico e os vertices.
+A interface permite selecionar e aplicar seis tipos de transformação:
 
-Teclas alternativas:
+- Translation
+- Rotation
+- Scale
+- Reflect X
+- Reflect Y
+- Shear
 
-- `1` a `6`: selecionar transformacoes
-- `Enter`: aplicar
-- `Setas`: ajustar os parametros selecionados
-- `U`: desfazer
-- `0` ou `Esc`: reset
+Os botões laterais permitem:
+
+- Selecionar a transformação.
+- Aplicar a transformação ao triângulo.
+- Ajustar os parâmetros pelos controles X e Y.
+- Desfazer a última operação.
+- Reiniciar o estado da aplicação.
+
+### Atalhos de teclado
+
+| Tecla        | Ação                  |
+| ------------ | --------------------- |
+| `1`          | Translação            |
+| `2`          | Rotação               |
+| `3`          | Escala                |
+| `4`          | Reflexão no eixo X    |
+| `5`          | Reflexão no eixo Y    |
+| `6`          | Cisalhamento          |
+| `Enter`      | Aplicar transformação |
+| `Setas`      | Ajustar parâmetros    |
+| `U`          | Desfazer              |
+| `0` ou `Esc` | Reiniciar             |
 
 ## Sistema de coordenadas
 
-O plano cartesiano usa Y positivo para cima. Na conversao para tela:
+O sistema cartesiano utiliza Y positivo para cima.
+
+A conversão para coordenadas de tela é:
 
 ```text
 screenX = canvasWidth/2 + worldX * scale
 screenY = canvasHeight/2 - worldY * scale
 ```
+
+O Vertex Shader converte as coordenadas de tela para coordenadas normalizadas do OpenGL:
+
+```text
+x_ndc = 2 * screenX / viewportWidth - 1
+y_ndc = 1 - 2 * screenY / viewportHeight
+```
+
+Dessa forma, a aplicação mantém a representação cartesiana enquanto utiliza o pipeline de renderização do OpenGL.
