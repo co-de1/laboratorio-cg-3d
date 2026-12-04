@@ -67,10 +67,6 @@ target_link_libraries(2d-transform-lab PRIVATE
 # 4. Diagnóstico do contexto OpenGL
 # ============================================================
 
-add_executable(opengl-context-check
-    src/opengl_context_check.cpp
-)
-
 target_link_libraries(opengl-context-check PRIVATE
     SFML::Window
     OpenGL::GL
@@ -80,10 +76,6 @@ target_link_libraries(opengl-context-check PRIVATE
 # ============================================================
 # 5. Demonstração de triângulo OpenGL
 # ============================================================
-
-add_executable(triangle-demo
-    src/triangle_demo.cpp
-)
 
 target_link_libraries(triangle-demo PRIVATE
     SFML::Window
