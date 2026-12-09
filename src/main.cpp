@@ -57,8 +57,8 @@ int main() {
         Renderer renderer(
             WINDOW_WIDTH,
             WINDOW_HEIGHT,
-            std::string(TRANSFORM_LAB_SHADER_DIR) + "/mesh.vert",
-            std::string(TRANSFORM_LAB_SHADER_DIR) + "/mesh.frag");
+            std::string(CG3D_SHADER_DIR) + "/mesh.vert",
+            std::string(CG3D_SHADER_DIR) + "/mesh.frag");
         bool orbiting = false;
         sf::Vector2i lastMousePosition{};
 

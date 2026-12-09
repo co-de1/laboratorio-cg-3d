@@ -1,7 +1,7 @@
 
 cmake_minimum_required(VERSION 3.22)
 
-project(2DTransformLab LANGUAGES C CXX)
+project(LaboratorioCG3D LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -58,10 +58,8 @@ configure_file(
     COPYONLY
 )
 
-add_executable(2d-transform-lab
+add_executable(laboratorio-cg-3d
     src/main.cpp
-    src/Matrix3.cpp
-    src/TransformState.cpp
     src/Geometry.cpp
     src/Matrix4.cpp
     src/Transform3D.cpp
@@ -71,38 +69,23 @@ add_executable(2d-transform-lab
     src/Renderer.cpp
 )
 
-target_include_directories(2d-transform-lab PRIVATE
+target_include_directories(laboratorio-cg-3d PRIVATE
     ${PROJECT_SOURCE_DIR}/include
 )
 
-target_compile_definitions(2d-transform-lab PRIVATE
-    TRANSFORM_LAB_SHADER_DIR="${CMAKE_CURRENT_BINARY_DIR}/shaders"
+target_compile_definitions(laboratorio-cg-3d PRIVATE
+    CG3D_SHADER_DIR="${CMAKE_CURRENT_BINARY_DIR}/shaders"
 )
 
-target_link_libraries(2d-transform-lab PRIVATE
+target_link_libraries(laboratorio-cg-3d PRIVATE
     SFML::Window
     OpenGL::GL
     glad
 )
 
 # ============================================================
-# 6. Testes do núcleo matemático
+# 4. Testes do núcleo matemático
 # ============================================================
-
-add_executable(matrix3-tests
-    tests/Matrix3Tests.cpp
-    src/Matrix3.cpp
-    src/TransformState.cpp
-)
-
-target_include_directories(matrix3-tests PRIVATE
-    ${PROJECT_SOURCE_DIR}/include
-)
-
-add_test(
-    NAME matrix3-tests
-    COMMAND matrix3-tests
-)
 
 add_executable(matrix4-tests
     tests/Matrix4Tests.cpp

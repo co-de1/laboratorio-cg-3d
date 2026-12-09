@@ -444,6 +444,7 @@ void Renderer::reset() {
     cubeTransform_ = initialTransform_;
     undoHistory_.clear();
     camera_.reset();
+    selectedPrimitive_ = PrimitiveType::Cube;
     editMode_ = TransformEditMode::Translation;
     activeAxis_ = TransformAxis::X;
     lightingEnabled_ = true;

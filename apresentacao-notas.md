@@ -1,59 +1,26 @@
-# Apresentação — 2D Transform Lab
+# Apresentação — Laboratório de Computação Gráfica 3D
 
-## Tempo previsto: 9 minutos
+## Roteiro sugerido
 
-### Slide 1 — 2D Transform Lab (30 s)
-Apresente o projeto, a disciplina ou contexto acadêmico e a tecnologia utilizada.
+1. **Objetivo:** demonstrar transformações geométricas e renderização 3D.
+2. **Matemática:** apresentar `Vector3`, matrizes homogêneas 4×4 e a composição
+   `T * Rz * Ry * Rx * S`.
+3. **Câmera:** comparar projeção perspectiva e ortográfica e demonstrar órbita
+   e zoom.
+4. **Pipeline:** acompanhar vértices e índices por VAO/VBO/EBO, vertex shader,
+   rasterização e fragment shader.
+5. **Geometrias:** alternar entre cubo, esfera, cilindro, cone e plano.
+6. **Iluminação:** explicar os termos ambiente, difuso e especular do modelo
+   Phong e ajustar a luz em tempo real.
+7. **Interação:** demonstrar transformações nos três eixos, Undo e Reset.
+8. **Validação:** executar os testes 3D de matemática e geometria e apresentar
+   os resultados reais de CMake, compilação e CTest.
 
-### Slide 2 — Problema e objetivo (45 s)
-Explique que o objetivo é visualizar como matrizes 3×3 transformam pontos 2D.
-Mostre a diferença entre as coordenadas cartesianas e os pixels da tela.
+## Comandos de demonstração
 
-### Slide 3 — Modelo matemático (1 min)
-Apresente P = [x,y,1]ᵀ e P' = M × P.
-Mostre que a coordenada homogênea permite representar translação por multiplicação.
-
-### Slide 4 — Transformações implementadas (1 min)
-Liste as seis operações. Destaque que todas são construídas manualmente em Matrix3
-por métodos estáticos e que os graus da interface são convertidos para radianos.
-
-### Slide 5 — Composição (1 min)
-Explique a ordem com um exemplo: em T × R × P, R é aplicada primeiro.
-Mostre que o projeto usa result = next × result e que os vértices são recalculados
-sempre a partir dos valores originais.
-
-### Slide 6 — Arquitetura (1 min)
-Descreva a separação entre Matrix3, TransformState, CoordinateSystem e main.cpp.
-Enfatize que não é usado sf::Transform nem APIs semelhantes para a matemática.
-
-### Slide 7 — Interface e fluxo (1 min)
-Demonstre:
-1. selecionar transformação;
-2. ajustar parâmetros;
-3. aplicar;
-4. observar matriz e vértices;
-5. testar Undo ou Reset.
-
-### Slide 8 — Estado, Undo e Reset (1 min)
-Explique que os parâmetros atuais representam a próxima operação.
-Undo remove o último item do histórico e recompõe desde a identidade.
-Reset limpa o histórico e restaura todos os parâmetros e vértices.
-
-### Slide 9 — Testes automatizados (1 min)
-Apresente os testes independentes de SFML.
-Mencione identidade, transformações obrigatórias, composição, Undo e reset.
-Explique que a tolerância numérica é usada para ponto flutuante.
-
-### Slide 10 — Validação e conclusão (1 min)
-Mostre os resultados reais da build e do CTest.
-Informe que a interface não teve avaliação visual automatizada nesta validação.
-Conclua: o projeto demonstra vetores-coluna, composição manual e atualização
-consistente dos vértices.
-
-## Comandos para demonstração
 ```bash
 cmake -S . -B build
-cmake --build build -j2
-./build/2d-transform-lab
+cmake --build build --parallel
+./build/laboratorio-cg-3d
 ctest --test-dir build --output-on-failure
 ```

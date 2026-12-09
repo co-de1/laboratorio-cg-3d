@@ -149,6 +149,36 @@ void testTransform3D() {
                   {2.0, 2.0, 0.0},
                   "matriz Model");
 
+    Transform3D translation;
+    translation.position = {2.0, -3.0, 4.0};
+    requireVector(translation.modelMatrix().transformPoint({1.0, 2.0, 3.0}),
+                  {3.0, -1.0, 7.0},
+                  "translacao composta nos eixos XYZ");
+
+    Transform3D rotationX;
+    rotationX.rotation.x = PI / 2.0;
+    requireVector(rotationX.modelMatrix().transformPoint({0.0, 1.0, 0.0}),
+                  {0.0, 0.0, 1.0},
+                  "rotacao X na matriz Model");
+
+    Transform3D rotationY;
+    rotationY.rotation.y = PI / 2.0;
+    requireVector(rotationY.modelMatrix().transformPoint({0.0, 0.0, 1.0}),
+                  {1.0, 0.0, 0.0},
+                  "rotacao Y na matriz Model");
+
+    Transform3D rotationZ;
+    rotationZ.rotation.z = PI / 2.0;
+    requireVector(rotationZ.modelMatrix().transformPoint({1.0, 0.0, 0.0}),
+                  {0.0, 1.0, 0.0},
+                  "rotacao Z na matriz Model");
+
+    Transform3D scale;
+    scale.scale = {2.0, 3.0, 4.0};
+    requireVector(scale.modelMatrix().transformPoint({1.0, 2.0, 3.0}),
+                  {2.0, 6.0, 12.0},
+                  "escala composta nos eixos XYZ");
+
     Transform3D nonUniform;
     nonUniform.scale = {2.0, 3.0, 4.0};
     const Matrix4 normalMatrix = nonUniform.normalMatrix();
