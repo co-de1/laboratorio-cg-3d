@@ -1,4 +1,4 @@
-# 2D Transform Lab
+# 3D Transform Lab
 
 Aplicação acadêmica desenvolvida em C++17 para demonstrar transformações geométricas 2D e 3D utilizando matrizes implementadas manualmente e Modern OpenGL.
 
@@ -204,18 +204,18 @@ A cena inicial mostra um cubo colorido sobre uma grelha XZ. Use `Tab` para alter
 
 ### Controles da cena 3D
 
-| Entrada | Ação |
-| --- | --- |
-| Arrastar com botão esquerdo | Orbitar a câmera |
-| Roda do mouse | Zoom |
-| `1`, `2`, `3` | Selecionar translação, rotação ou escala |
-| `X`, `Y`, `Z` | Selecionar eixo |
-| `Tab` | Alternar primitiva geométrica |
-| Setas | Ajustar o eixo selecionado |
-| `U` | Desfazer a última transformação |
-| `P` | Alternar perspectiva/ortográfica |
-| `0` | Reiniciar transformação, câmera e projeção |
-| `Esc` | Fechar |
+| Entrada                     | Ação                                       |
+| --------------------------- | ------------------------------------------ |
+| Arrastar com botão esquerdo | Orbitar a câmera                           |
+| Roda do mouse               | Zoom                                       |
+| `1`, `2`, `3`               | Selecionar translação, rotação ou escala   |
+| `X`, `Y`, `Z`               | Selecionar eixo                            |
+| `Tab`                       | Alternar primitiva geométrica              |
+| Setas                       | Ajustar o eixo selecionado                 |
+| `U`                         | Desfazer a última transformação            |
+| `P`                         | Alternar perspectiva/ortográfica           |
+| `0`                         | Reiniciar transformação, câmera e projeção |
+| `Esc`                       | Fechar                                     |
 
 Translação altera 0,25 unidade por passo; rotação altera 5 graus; escala altera 0,1 e permanece positiva.
 
