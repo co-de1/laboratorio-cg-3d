@@ -44,17 +44,39 @@ glad_add_library(glad
 )
 
 # ============================================================
-# 3. Aplicação original - SFML Graphics
+# 3. Aplicação - SFML Window e OpenGL Core
 # ============================================================
+
+configure_file(
+    "${PROJECT_SOURCE_DIR}/shaders/mesh.vert"
+    "${CMAKE_CURRENT_BINARY_DIR}/shaders/mesh.vert"
+    COPYONLY
+)
+configure_file(
+    "${PROJECT_SOURCE_DIR}/shaders/mesh.frag"
+    "${CMAKE_CURRENT_BINARY_DIR}/shaders/mesh.frag"
+    COPYONLY
+)
 
 add_executable(2d-transform-lab
     src/main.cpp
     src/Matrix3.cpp
     src/TransformState.cpp
+    src/Geometry.cpp
+    src/Matrix4.cpp
+    src/Transform3D.cpp
+    src/Camera.cpp
+    src/Shader.cpp
+    src/Mesh.cpp
+    src/Renderer.cpp
 )
 
 target_include_directories(2d-transform-lab PRIVATE
     ${PROJECT_SOURCE_DIR}/include
+)
+
+target_compile_definitions(2d-transform-lab PRIVATE
+    TRANSFORM_LAB_SHADER_DIR="${CMAKE_CURRENT_BINARY_DIR}/shaders"
 )
 
 target_link_libraries(2d-transform-lab PRIVATE
@@ -80,4 +102,34 @@ target_include_directories(matrix3-tests PRIVATE
 add_test(
     NAME matrix3-tests
     COMMAND matrix3-tests
+)
+
+add_executable(matrix4-tests
+    tests/Matrix4Tests.cpp
+    src/Matrix4.cpp
+    src/Transform3D.cpp
+    src/Camera.cpp
+)
+
+target_include_directories(matrix4-tests PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+)
+
+add_test(
+    NAME matrix4-tests
+    COMMAND matrix4-tests
+)
+
+add_executable(geometry-tests
+    tests/GeometryTests.cpp
+    src/Geometry.cpp
+)
+
+target_include_directories(geometry-tests PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+)
+
+add_test(
+    NAME geometry-tests
+    COMMAND geometry-tests
 )
